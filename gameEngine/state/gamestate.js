@@ -1,4 +1,4 @@
-const gameState ={
+export const gameState ={
     // l'état global de notre jeu
     score:0,
     lives:3,
@@ -8,7 +8,7 @@ const gameState ={
 board: {
         width: 800,
         height: 600
-    }
+    },
 
     // la raquette 
     paddle: {

@@ -1,4 +1,4 @@
-import { gameState } from "../state/gamestate";
+import { gameState } from "../state/gamestate.js";
 
 export function update() {
     const paddle = gameState.paddle;

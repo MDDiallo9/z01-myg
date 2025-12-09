@@ -38,10 +38,10 @@
 
         // Créer la Balle
         const ballDiv = document.createElement('div');
+        ballDiv.id = 'ball';
         ballDiv.style.position = 'absolute';
         ballDiv.style.width = gameState.ball.width + 'px';
         ballDiv.style.height = gameState.ball.height + 'px';
-        ballDiv.style.backgroundColor = 'white';
         ballDiv.style.borderRadius = '50%';
         ballDiv.style.top = '0';
         ballDiv.style.left = '0';

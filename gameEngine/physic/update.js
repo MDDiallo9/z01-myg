@@ -8,7 +8,7 @@ export function update() {
     if (gameState.keys.ArrowLeft && paddle.x > 0) {
         paddle.x -= paddle.speed;
     }
-    if (gameState.keys.ArrowRight && paddle.x < BOARD_WIDTH - paddle.width) {
+    if (gameState.keys.ArrowRight && paddle.x < gameState.board.width - paddle.width) {
         paddle.x += paddle.speed;
     }
 
@@ -18,7 +18,7 @@ export function update() {
 
     // C. Collisions Balle vs Murs (Rebond simple)
     // Droite ou Gauche
-    if (ball.x + (ball.radius * 2) > BOARD_WIDTH || ball.x < 0) {
+    if (ball.x + (ball.width) > gameState.board.width || ball.x < 0) {
         ball.dx *= -1; // Inverse la direction horizontale
     }
     // Haut
@@ -26,7 +26,7 @@ export function update() {
         ball.dy *= -1; // Inverse la direction verticale
     }
     // Bas (Game Over temporaire : on rebondit juste pour tester)
-    if (ball.y + (ball.radius * 2) > BOARD_HEIGHT) {
+    if (ball.y + (ball.height) > gameState.board.height) {
         ball.dy *= -1; 
         console.log("Vie perdue !"); 
     }

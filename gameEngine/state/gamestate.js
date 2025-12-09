@@ -4,6 +4,10 @@ export const gameState ={
     lives:3,
     running:false,   // pour la pause 
     
+    keys: {
+        ArrowLeft: false,
+        ArrowRight: false
+    },
     //Dimension de la zone de jeu
 board: {
         width: 800,

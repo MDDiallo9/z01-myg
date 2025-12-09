@@ -1,4 +1,4 @@
-import { gameState } from "../state/gamestate";
+import { gameState } from "../state/gamestate.js";
 
 export function initBricks(){
     const rows = 5;

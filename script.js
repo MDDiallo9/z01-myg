@@ -1,4 +1,6 @@
     import { gameState } from "./gameEngine/state/gamestate.js";
+    import { initBricks } from "./gameEngine/bricks/initBricks.js";
+    import { update } from "./gameEngine/physic/update.js";
 
 
     const player = document.querySelector('#player');
@@ -20,11 +22,25 @@
         gameWindow.appendChild(paddleDiv);
         gameState.paddle.element = paddleDiv; // On lie la div à l'objet JS
 
+        // Créer les briques
+        initBricks();
+        gameState.bricks.forEach(brick => {
+            const brickDiv = document.createElement('div');
+            brickDiv.style.position = 'absolute';
+            brickDiv.style.width = brick.width + 'px';
+            brickDiv.style.height = brick.height + 'px';
+            brickDiv.style.backgroundColor = 'red'; // ou une couleur par défaut
+            brickDiv.style.left = brick.x + 'px';
+            brickDiv.style.top = brick.y + 'px';
+            gameWindow.appendChild(brickDiv);
+            brick.element = brickDiv;
+        });
+
         // Créer la Balle
         const ballDiv = document.createElement('div');
         ballDiv.style.position = 'absolute';
-        ballDiv.style.width = (gameState.ball.radius * 2) + 'px';
-        ballDiv.style.height = (gameState.ball.radius * 2) + 'px';
+        ballDiv.style.width = gameState.ball.width + 'px';
+        ballDiv.style.height = gameState.ball.height + 'px';
         ballDiv.style.backgroundColor = 'white';
         ballDiv.style.borderRadius = '50%';
         ballDiv.style.top = '0';
@@ -51,13 +67,12 @@ function draw() {
     ball.element.style.transform = `translate3d(${ball.x}px, ${ball.y}px, 0)`;
 }
     function gameLoop(){
-        let posX = parseFloat(player.style.left) || 0;
-        console.log("object");
-        player.style.left = `${posX + 10}px`
+        update();
+        draw();
         requestAnimationFrame(gameLoop)
     }
 
-    gameLoop()
+
 
     // Démarrage
     init();

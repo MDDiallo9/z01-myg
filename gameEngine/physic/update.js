@@ -39,16 +39,17 @@ export function update() {
     }
 
     //E. Collision Balle vs Brique ici
-    let remainBricks = bricks.filter(brick => {
-    // au cas où il y a rebond sur la brique
-           if(ball.x + ball.width >brick.x && ball.x <brick.x + brick.width && ball.y + ball.height> brick.y  && ball.y < brick.y + brick.height){
-        ball.dy *= -1; // Inverse la direction verticale
-         // si la brick est touchée
-    const brickDiv = document.querySelector(`#brick-${brick.id}`);
-    brickDiv.style.backgroundColor = 'green';
-    brick.status === 0;
-    }
-   
-    // return brick
-    })
-    }
+    //E. Collision Balle vs Brique ici
+    gameState.bricks = bricks.filter(brick => {
+        // au cas où il y a rebond sur la brique
+        if(ball.x + ball.width > brick.x && ball.x < brick.x + brick.width && ball.y + ball.height > brick.y  && ball.y < brick.y + brick.height){
+            ball.dy *= -1; // Inverse la direction verticale
+            // si la brick est touchée
+            const brickDiv = document.querySelector(`#brick-${brick.id}`);
+            if(brickDiv) brickDiv.remove();
+
+            return false; // On supprime
+        }
+        return true; // On garde
+    });
+}

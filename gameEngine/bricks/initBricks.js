@@ -19,6 +19,7 @@ export function initBricks(){
             const brickX = c * (brickWidth + brickPadding) + brickOffsetLeft;
             const brickY = r * (brickHeight + brickPadding) + brickOffsetTop;
             gameState.bricks.push({
+                id: c + r,
                 x: brickX,
                 y: brickY,
                 width: brickWidth,

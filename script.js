@@ -26,6 +26,7 @@
         initBricks();
         gameState.bricks.forEach(brick => {
             const brickDiv = document.createElement('div');
+          brickDiv.id = `brick-${brick.id}`;
             brickDiv.style.position = 'absolute';
             brickDiv.style.width = brick.width + 'px';
             brickDiv.style.height = brick.height + 'px';

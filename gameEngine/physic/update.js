@@ -3,6 +3,8 @@ import { gameState } from "../state/gamestate.js";
 export function update() {
     const paddle = gameState.paddle;
     const ball = gameState.ball;
+    const bricks = gameState.bricks;
+    console.log(bricks)
 
     // A. Mouvement du Paddle
     if (gameState.keys.ArrowLeft && paddle.x > 0) {
@@ -31,5 +33,22 @@ export function update() {
         console.log("Vie perdue !"); 
     }
     
-    // (Prochaine étape : Collision Balle vs Paddle ici)
-}
+    // D. Collision Balle vs Paddle ici
+    if(ball.x + ball.width > paddle.x && ball.x < paddle.x + paddle.width && ball.y + ball.height > paddle.y){
+        ball.dy *= -1;
+    }
+
+    //E. Collision Balle vs Brique ici
+    let remainBricks = bricks.filter(brick => {
+    // au cas où il y a rebond sur la brique
+           if(ball.x + ball.width >brick.x && ball.x <brick.x + brick.width && ball.y + ball.height> brick.y  && ball.y < brick.y + brick.height){
+        ball.dy *= -1; // Inverse la direction verticale
+         // si la brick est touchée
+    const brickDiv = document.querySelector(`#brick-${brick.id}`);
+    brickDiv.style.backgroundColor = 'green';
+    brick.status === 0;
+    }
+   
+    // return brick
+    })
+    }

@@ -4,7 +4,9 @@
 
 
     const player = document.querySelector('#player');
-    const gameWindow = document.querySelector("main")
+    const gameWindow = document.querySelector("main");
+    const scoreElement = document.querySelector('#score');
+    const livesElement = document.querySelector('#lives');
 
     console.log(player.getBoundingClientRect());
 
@@ -26,7 +28,7 @@
         initBricks();
         gameState.bricks.forEach(brick => {
             const brickDiv = document.createElement('div');
-          brickDiv.id = `brick-${brick.id}`;
+            brickDiv.id = `brick-${brick.id}`;
             brickDiv.style.position = 'absolute';
             brickDiv.style.width = brick.width + 'px';
             brickDiv.style.height = brick.height + 'px';
@@ -66,6 +68,10 @@ function draw() {
     // On applique les coordonnées JS sur les DIV HTML
     paddle.element.style.transform = `translate3d(${paddle.x}px, ${paddle.y}px, 0)`;
     ball.element.style.transform = `translate3d(${ball.x}px, ${ball.y}px, 0)`;
+
+    // Mise à jour du score et des vies
+    if(scoreElement) scoreElement.innerText = gameState.score;
+    if(livesElement) livesElement.innerText = gameState.lives;
 }
     function gameLoop(){
         update();

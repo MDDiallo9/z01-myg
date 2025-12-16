@@ -1,3 +1,8 @@
+body {
+    background-color: black;
+    margin: 0;
+}
+
 #player {
     height: 10px;
     width: 10px;
@@ -19,4 +24,18 @@ main {
     border-radius: 50%;
     background-color: yellow;
     position: absolute;
+}
+
+#game-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-family: sans-serif;
+    font-size: 16px;
+    z-index: 10;
+}
+
+#game-info span {
+    margin-right: 20px;
 }

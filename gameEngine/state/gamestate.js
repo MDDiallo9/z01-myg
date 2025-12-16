@@ -3,6 +3,9 @@ export const gameState ={
     score:0,
     lives:3,
     running:false,   // pour la pause 
+    isPaused: false, // Menu pause active
+    gameOver: false,
+    startTime: null,
     
     keys: {
         ArrowLeft: false,

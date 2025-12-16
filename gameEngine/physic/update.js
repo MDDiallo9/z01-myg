@@ -40,8 +40,7 @@ export function update() {
         
         if (gameState.lives <= 0) {
              console.log("Game Over");
-             // Handle Game Over (reload or stop)
-             // document.location.reload(); 
+             gameState.gameOver = true;
         }
     }
     

@@ -12,7 +12,7 @@ export const gameState ={
         ArrowRight: false
     },
     //Dimension de la zone de jeu
-board: {
+    board: {
         width: 800,
         height: 600
     },
@@ -40,5 +40,15 @@ board: {
     },
 
     // les bricks
-    bricks: []
+    bricks: [],
+    
+    // Niveaux et Effets
+    level: 1,
+    startSpeedX: 4,
+    startSpeedY: -4,
+    
+    particles: [],
+    
+    // Accumulateur de temps pour le timer précis
+    timerAccumulator: 0
 }

@@ -1,12 +1,13 @@
 import { gameState } from "../state/gamestate.js";
+import { createParticles } from "../visuals/particles.js";
+import { audioManager } from "../utils/audio.js";
 
 export function update() {
     const paddle = gameState.paddle;
     const ball = gameState.ball;
     const bricks = gameState.bricks;
-    console.log(bricks)
 
-    // A. Mouvement du Paddle
+    // A. Paddle Movement
     if (gameState.keys.ArrowLeft && paddle.x > 0) {
         paddle.x -= paddle.speed;
     }
@@ -14,48 +15,66 @@ export function update() {
         paddle.x += paddle.speed;
     }
 
-    // B. Mouvement de la Balle
+    // B. Ball Movement
     ball.x += ball.dx;
     ball.y += ball.dy;
 
-    // C. Collisions Balle vs Murs (Rebond simple)
-    // Droite ou Gauche
-    if (ball.x + (ball.width) > gameState.board.width || ball.x < 0) {
-        ball.dx *= -1; // Inverse la direction horizontale
+    // C. Wall Collisions
+    // Sides
+    if (ball.x + ball.width > gameState.board.width || ball.x < 0) {
+        ball.dx *= -1;
+        audioManager.playWallHit();
     }
-    // Haut
+    // Top
     if (ball.y < 0) {
-        ball.dy *= -1; // Inverse la direction verticale
+        ball.dy *= -1;
+        audioManager.playWallHit();
     }
-    // Bas (Game Over temporaire : on rebondit juste pour tester)
-    if (ball.y + (ball.height) > gameState.board.height) {
-        ball.dy *= -1; 
-        console.log("Vie perdue !");
+    // Bottom (Lost Life)
+    if (ball.y + ball.height > gameState.board.height) {
+        audioManager.playLoss();
         gameState.lives--;
-        // Optional: Reset ball position
-        ball.x = 400;
-        ball.y = 540;
-        ball.dx = 4;
-        ball.dy = -4;
         
         if (gameState.lives <= 0) {
-             console.log("Game Over");
              gameState.gameOver = true;
+        } else {
+            // Reset ball position
+            ball.x = 400 - ball.width/2;
+            ball.y = 540;
+            ball.dx = 4 * (Math.random() > 0.5 ? 1 : -1); // Random start direction
+            ball.dy = -4; 
         }
     }
     
-    // D. Collision Balle vs Paddle
+    // D. Paddle Collision
     if (ball.x < paddle.x + paddle.width &&
         ball.x + ball.width > paddle.x &&
         ball.y < paddle.y + paddle.height &&
         ball.y + ball.height > paddle.y) {
         
-        // On repousse la balle vers le haut pour éviter le "collage"
+        // Prevent sticking
         ball.y = paddle.y - ball.height;
-        ball.dy = -Math.abs(ball.dy); // On force la remontée
+        ball.dy = -Math.abs(ball.dy); // Force up
+        
+        // Add "English" / Spin based on where it hit the paddle
+        const hitPoint = (ball.x + ball.width/2) - (paddle.x + paddle.width/2);
+        // Normalize hit point (-1 to 1)
+        const normalizedHit = hitPoint / (paddle.width/2);
+        
+        // Adjust DX based on hit position
+        ball.dx += normalizedHit * 2; 
+        
+        // Cap speed X
+        if(ball.dx > 8) ball.dx = 8;
+        if(ball.dx < -8) ball.dx = -8;
+
+        audioManager.playPaddleHit();
+        
+        // Visual flare? (Small particles from paddle)
+        // createParticles(ball.x + ball.width/2, ball.y + ball.height, '#0f0');
     }
 
-    // E. Collision Balle vs Brique
+    // E. Brick Collision
     for (let i = 0; i < bricks.length; i++) {
         const brick = bricks[i];
         
@@ -64,8 +83,7 @@ export function update() {
             ball.y < brick.y + brick.height &&
             ball.y + ball.height > brick.y) {
             
-            // 1. Calcul des chevauchements pour savoir d'où on vient
-            // (Centre à Centre)
+            // Physics Resolution
             const ballCenterX = ball.x + ball.width / 2;
             const ballCenterY = ball.y + ball.height / 2;
             const brickCenterX = brick.x + brick.width / 2;
@@ -74,39 +92,29 @@ export function update() {
             const overlapX = (ball.width + brick.width) / 2 - Math.abs(ballCenterX - brickCenterX);
             const overlapY = (ball.height + brick.height) / 2 - Math.abs(ballCenterY - brickCenterY);
 
-            // 2. Résolution physique
             if (overlapX < overlapY) {
-                // Choc Horizontal (Côtés)
                 ball.dx *= -1;
-                // Correction de position
-                if (ballCenterX < brickCenterX) {
-                    ball.x = brick.x - ball.width;
-                } else {
-                    ball.x = brick.x + brick.width;
-                }
+                // Pos Correction
+                if (ballCenterX < brickCenterX) ball.x = brick.x - ball.width;
+                else ball.x = brick.x + brick.width;
             } else {
-                // Choc Vertical (Haut/Bas)
                 ball.dy *= -1;
-                // Correction de position
-                if (ballCenterY < brickCenterY) {
-                    ball.y = brick.y - ball.height;
-                } else {
-                    ball.y = brick.y + brick.height;
-                }
+                // Pos Correction
+                if (ballCenterY < brickCenterY) ball.y = brick.y - ball.height;
+                else ball.y = brick.y + brick.height;
             }
 
-            // 3. Destruction Brique
-            const brickDiv = document.querySelector(`#brick-${brick.id}`);
-            if(brickDiv) brickDiv.remove();
+            // Remove Brick
+            if(brick.element) brick.element.remove();
             
-            gameState.score++;
+            // Effects
+            audioManager.playBrickHit();
+            createParticles(brick.x + brick.width/2, brick.y + brick.height/2, brick.color || 'red');
             
-            // On retire la brique du tableau
+            gameState.score += 10;
+            
             bricks.splice(i, 1);
-            
-            // On sort de la boucle pour ne traiter qu'une brique par frame (évite les bugs bizarres)
             break; 
         }
     }
 }
-
